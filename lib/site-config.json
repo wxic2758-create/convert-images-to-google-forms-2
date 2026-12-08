@@ -1,0 +1,775 @@
+{
+  "title": "Convert Images to Google Forms",
+  "description": "Turn a worksheet photo into editable Google Forms questions. Review the draft on your device, then connect Google to create your form.",
+  "brandName": "Convert Images to Google Forms",
+  "domain": "convert-images-to-google-forms-2.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Convert Images to Google Forms for Free",
+    "description": "Convert Images to Google Forms for free, one printed worksheet photo at a time. Check the draft before creating an unpublished form in your Google account.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "3f785d998ab92e24c014ae723fc602106235cd492822ec249636dc2877b88a62",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:ef967a1c323f301ac46308a495d3b2ffee54daf18c08d88e8571f9bc0809c251",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-07"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Image to Google Forms pricing | Convert Images to Google Forms",
+    "description": "Image to Google Forms pricing for single worksheets, weekly lesson prep, and longer practice packets.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "d844ade2f4dd86341bf6d219ac09ecaaad1424eb4b86ce34059e5dfebc1c1b17",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:4f4968381099892d26cbd412e72636c02270f1f2f0a0f4bf02dfe9d743b66580",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-07"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Convert Images to Google Forms",
+    "description": "Who runs the worksheet converter, who it helps, and what it does with a paper exercise.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "d22dd9482732445696a48311b236305ab692902a32e4ce34b54b6fe1ffe5bacd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5ae76f5eac6f16d5870e5107271818ea7471218116be1cf260f2428778b8d8f4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-07"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Convert Images to Google Forms",
+    "description": "Send a message about worksheet conversion, plans, billing, or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "94d2ae4b829df2d526ed501d288d539f0a13c4cae2331064892263a871fa106d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:88bf35545d637c17725742461bdbfe7ffe7aa6954bc978461460a90a49cac05a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-07"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy | Convert Images to Google Forms",
+    "description": "What stays on your device, what goes to Google, and how account, billing and support information is handled.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c5305708fe62c79c5f1c3b70a6505f9f87a5be0ceaec8359270fe5169237641f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:920c9334b1ed92b576d35b3c39eea2d28f6b0952c0fda5e61f332b58d8b43ee6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-07"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms | Convert Images to Google Forms",
+    "description": "Rules for using the worksheet converter, reviewing forms, and managing a paid subscription.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "bb53dc80f346f6954d5c49dd4687f376b885c142aa2c40fb6db425b8ead3a322",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:868c225f46e907e4cf22d478d48b1a5a7cb099ad9a851cf31f8af6823a677370",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-07"
+  }
+],
+  "nav": [
+  {
+    "label": "Converter",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#a4dde5",
+  "surface": "#ffffff",
+  "text": "#102a30",
+  "accent": "#065467",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [],
+  "typeScale": 1.32,
+  "headingWeight": 650,
+  "headingCase": "none",
+  "contentMeasure": 80,
+  "maxWidth": 1184,
+  "colors": {
+    "background": "#a4dde5",
+    "surface": "#ffffff",
+    "text": "#102a30",
+    "accent": "#065467",
+    "secondary": "#d9eef1",
+    "gradient": {
+      "angle": 180,
+      "from": "#91cdd6",
+      "to": "#75b4bf"
+    },
+    "font": "'Source Sans 3', Arial, sans-serif",
+    "headingFont": "'Chivo', Arial, sans-serif"
+  },
+  "variantDefaults": {},
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.85,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.04em",
+    "textureOpacity": 0
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your worksheet keeps its question order",
+    "lede": "Review the questions from your printed worksheet before making an unpublished form in your Google account."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "stack",
+        "children": [
+          {
+            "type": "hero"
+          },
+          {
+            "type": "tool",
+            "variant": "题号共用的定位括口：照片行框随活动题同步",
+            "capability": "worksheet-review"
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "source": "image-to-form"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "prose",
+            "source": "local-review-and-permissions",
+            "span": 7
+          },
+          {
+            "type": "aside",
+            "span": 5,
+            "children": [
+              {
+                "type": "media"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "photo-quality-and-limits"
+      },
+      {
+        "type": "faq"
+      },
+      {
+        "type": "actions",
+        "source": "back-to-tool"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "checkout-trust"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "steps",
+          "source": "method"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "prose",
+          "source": "operator"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "details"
+            },
+            {
+              "type": "actions",
+              "variant": "Working message form with inline delivery receipt"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "boundaries"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "worksheet"
+            },
+            {
+              "type": "prose",
+              "source": "permissions"
+            },
+            {
+              "type": "prose",
+              "source": "billing"
+            },
+            {
+              "type": "prose",
+              "source": "measurement"
+            },
+            {
+              "type": "prose",
+              "source": "retention"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "prose",
+              "source": "use"
+            },
+            {
+              "type": "prose",
+              "source": "subscriptions"
+            },
+            {
+              "type": "prose",
+              "source": "refunds"
+            },
+            {
+              "type": "prose",
+              "source": "service"
+            },
+            {
+              "type": "prose",
+              "source": "affiliation"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "stack",
+          "children": [
+            {
+              "type": "hero"
+            },
+            {
+              "type": "tool",
+              "variant": "题号共用的定位括口：照片行框随活动题同步",
+              "capability": "worksheet-review"
+            }
+          ]
+        },
+        {
+          "type": "steps",
+          "source": "image-to-form"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "local-review-and-permissions",
+              "span": 7
+            },
+            {
+              "type": "aside",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "photo-quality-and-limits"
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "actions",
+          "source": "back-to-tool"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "worksheet-review",
+    "title": "Convert my worksheet",
+    "jtbd": "Turn an English printed worksheet photo into ordered, editable short-answer and multiple-choice questions, then create an unpublished Google Form in the authorized user's account from the confirmed draft.",
+    "inputs": [
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Choose a photo",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "One full printed English worksheet photographed with a phone, containing numbered prompts and lettered choices."
+        }
+      },
+      {
+        "id": "worksheet-text",
+        "kind": "text",
+        "label": "Worksheet text",
+        "multiline": true
+      }
+    ],
+    "output": {
+      "label": "Reviewed worksheet",
+      "description": "Ordered editable prompts with their answer types and choices, followed only after authorization and matching readback by the edit link to the new unpublished form."
+    },
+    "acceptance": [
+      {
+        "id": "recover-blank-page",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "More options"
+          },
+          {
+            "do": "type",
+            "target": "[data-worksheet-text]",
+            "text": "1. Name a planet.\n2. Pick a planet.\nA. Mars\nB. Moon"
+          },
+          {
+            "do": "click",
+            "target": "Replace draft with worksheet text"
+          },
+          {
+            "do": "assert-count",
+            "target": "[data-question]",
+            "min": 2,
+            "max": 2
+          },
+          {
+            "do": "click",
+            "target": "Confirm draft and download creation script"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Mars"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "blank.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j4WQAAAAASUVORK5CYII="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The photo stays on this device. Only confirmed questions are sent to Google after authorization."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turn an English printed worksheet photo into ordered, editable short-answer and multiple-choice questions, then create an unpublished Google Form in the authorized user's account from the confirmed draft."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "0119e215a051b7fb52d0a33c05623966a79b2337e12c11d1268837bc12e308eb",
+  "assetPlan": [
+  {
+    "path": "/images/reading-worksheet.jpg",
+    "subject": "Teacher reading printed work",
+    "purpose": "",
+    "alt": "A teacher reviewing printed pages.",
+    "source": "https://images.pexels.com/photos/7967588/pexels-photo-7967588.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/professional-drama-professor-looking-at-a-script-7967588/",
+    "license": "pexels-license",
+    "attribution": "Ron Lach via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "local-review-and-permissions",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/home-hero.png",
+    "subject": "hero figure depicting the product's core outcome",
+    "purpose": "",
+    "alt": "illustration of the product's core outcome",
+    "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+    "license": "pexels-license",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pages-per-batch.svg",
+    "subject": "Pages per batch",
+    "purpose": "",
+    "alt": "Pages per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Pages per batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pages-per-month.svg",
+    "subject": "Pages per month",
+    "purpose": "",
+    "alt": "Pages per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Pages per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/review-multiple-pages-in-one-draft.svg",
+    "subject": "Review multiple pages in one draft",
+    "purpose": "",
+    "alt": "Review multiple pages in one draft",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Review multiple pages in one draft",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#A4DDE5;--surface:#fff;--text:#102A30;--accent:#065467;--secondary:#D9EEF1;--gutter:clamp(16px,4vw,64px);--seam:64px;--display:clamp(38px,5.3vw,76px);--sub:clamp(26px,3vw,36px);--body:18px;--small:16px;color:var(--text);background:var(--background);font:18px/1.55 'Source Sans 3',Arial,sans-serif}*{box-sizing:border-box}body{margin:0}.container{width:min(1184px,calc(100% - 2 * var(--gutter)));margin-inline:auto}h1,h2,h3{font-family:Chivo,Arial,sans-serif;text-wrap:balance;line-height:1.08}h1{font-size:var(--display);letter-spacing:-.04em}h2{font-size:var(--sub)}h3{font-size:22px}p,li{max-width:80ch;text-wrap:pretty}a{color:var(--accent);text-underline-offset:.2em}button,input,textarea,select{font:inherit;color:inherit}button,.button{border:2px solid var(--accent);border-radius:7px;background:var(--accent);color:white;font-weight:650;min-height:48px;padding:8px 24px;cursor:pointer}button:hover,.button:hover{background:#03414f}button:active,.button:active{background:#092e37;transform:translateY(2px)}.secondary{background:white;color:var(--accent)}.secondary:hover{background:var(--secondary);color:var(--text)}button:disabled,[aria-disabled=true]{background:#aec7cb;color:#344f55;border-color:#677f83}.drop{border:2px dashed #51777d;border-radius:8px}.drop.is-over{background:var(--secondary);border:3px solid var(--accent)}input:not([type=file]),textarea,select{background:white;border:2px solid #617e83;border-radius:5px;min-height:44px;max-width:100%;padding:8px 12px}input:hover,textarea:hover,select:hover{border-color:var(--accent);background:#eff9fa}select{appearance:none;padding-right:36px}input[type=range],input[type=checkbox],input[type=radio]{accent-color:var(--accent)}:focus-visible{outline:3px solid #102A30;outline-offset:4px}.tool{background:var(--surface);border-radius:16px;padding:clamp(16px,3vw,40px)}.result{animation:arrive .18s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "worksheet-review"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"],
+  "ogImage": "/images/home-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Worksheets",
+    "links": [
+      {
+        "label": "Converter",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "Independent tool. Not affiliated with or endorsed by Google."
+}

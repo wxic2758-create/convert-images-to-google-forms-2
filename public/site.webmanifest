@@ -1,0 +1,16 @@
+{
+  "name": "Convert Images to Google Forms",
+  "short_name": "Convert Images to Google",
+  "description": "Turn a worksheet photo into editable Google Forms questions. Review the draft on your device, then connect Google to create your form.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#a4dde5",
+  "theme_color": "#a4dde5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

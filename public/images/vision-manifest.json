@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07T18:31:22.830Z",
+  "assets": {
+    "/images/home-hero.png": {
+      "path": "/images/home-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A stylized green 3D abstract figure balances geometric shapes on a pedestal in a symmetrical architectural setting.",
+      "subjectTags": [
+        "3d-render",
+        "abstract-figure",
+        "geometric-shapes",
+        "pedestal",
+        "green"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 94,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T18:31:22.830Z",
+      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+    },
+    "/images/reading-worksheet.jpg": {
+      "path": "/images/reading-worksheet.jpg",
+      "width": 866,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A short-haired woman wearing glasses reviews printed pages at a wooden table in front of bookshelves.",
+      "subjectTags": [
+        "woman",
+        "teacher",
+        "reading",
+        "printed-pages",
+        "bookshelves"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T18:31:22.830Z",
+      "sourceEtag": "aba3c26b6dd93f4561ced41ef2150ec5"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-07T18:31:22.830Z"
+  }
+}
