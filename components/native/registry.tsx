@@ -30,4 +30,6 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {};
+import { ContactPage } from "./ContactPage";
+
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = { "/contact/": ContactPage };

@@ -61,3 +61,19 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-0bb25948-a2b-convert-images.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# Public Forms configuration is read-only; limiter namespaces are environment-specific.
+[[ratelimits]]
+name = "CONFIG_LIMIT"
+namespace_id = "18470521"
+simple = { limit = 60, period = 60 }
+
+[[env.preview.ratelimits]]
+name = "CONFIG_LIMIT"
+namespace_id = "18470522"
+simple = { limit = 60, period = 60 }
+
+[[env.production.ratelimits]]
+name = "CONFIG_LIMIT"
+namespace_id = "18470521"
+simple = { limit = 60, period = 60 }
