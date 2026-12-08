@@ -1,0 +1,34 @@
+{
+  "title": "About Convert Images to Google Forms",
+  "description": "Who runs the worksheet converter, who it helps, and what it does with a paper exercise.",
+  "h1": "About Convert Images to Google Forms",
+  "heroText": "For teachers who want to reuse a paper exercise online without typing its questions again.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "From paper to questions",
+      "body": "The [worksheet converter](/) reads an English printed worksheet photo in your browser and turns it into an editable draft. Once you confirm it and connect Google, you get an unpublished form in your own account."
+    },
+    {
+      "id": "scope",
+      "title": "What stays yours",
+      "body": "The tool leaves grading settings and publishing to you. See the [privacy page](/privacy/) for where your worksheet content goes."
+    },
+    {
+      "id": "operator",
+      "title": "Who runs this site",
+      "body": "Convert Images to Google Forms is an independent site run by its owner. Independent tool. Not affiliated with or endorsed by Google."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About Convert Images to Google Forms",
+    "url": "https://site.example/about/",
+    "author": {
+      "@type": "Organization",
+      "name": "Convert Images to Google Forms"
+    }
+  }
+}

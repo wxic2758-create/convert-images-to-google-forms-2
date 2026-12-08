@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/home-hero.png",
+    "/images/reading-worksheet.jpg",
+    "/images/vision-manifest.json",
+    "/images/entities/pages-per-batch.svg",
+    "/images/entities/pages-per-month.svg",
+    "/images/entities/review-multiple-pages-in-one-draft.svg"
+  ],
+  "missing": []
+}

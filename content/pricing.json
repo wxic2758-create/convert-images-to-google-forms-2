@@ -1,0 +1,146 @@
+{
+  "title": "Image to Google Forms pricing | Convert Images to Google Forms",
+  "description": "Image to Google Forms pricing for single worksheets, weekly lesson prep, and longer practice packets.",
+  "h1": "Image to Google Forms Pricing",
+  "heroText": "Start with a single worksheet, or choose a plan for weekly lesson prep or longer practice packets.",
+  "ctas": [
+    {
+      "label": "Convert a worksheet free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Finish a worksheet without paying."
+        },
+        {
+          "title": "Classroom",
+          "body": "Recommended for weekly prep. Review a whole worksheet together. $9 a month, charged today and at each monthly renewal."
+        },
+        {
+          "title": "Classroom",
+          "body": "Review a whole worksheet together. $90 a year, charged today and at each annual renewal. Equivalent to $7.50 a month; save 16⅔% versus monthly billing."
+        },
+        {
+          "title": "Question Bank",
+          "body": "Keep a long practice packet together. $12.99 a month, charged today and at each monthly renewal."
+        },
+        {
+          "title": "Question Bank",
+          "body": "Keep a long practice packet together. $129.90 a year, charged today and at each annual renewal. Equivalent to about $10.83 a month; save 16⅔% versus monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare page limits",
+      "body": "",
+      "table": {
+        "columns": [
+          "Feature",
+          "Free",
+          "Classroom",
+          "Question Bank"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pages per batch",
+              "1",
+              "10",
+              "30"
+            ]
+          },
+          {
+            "cells": [
+              "Pages per month",
+              "No monthly limit",
+              "100",
+              "300"
+            ]
+          },
+          {
+            "cells": [
+              "Review multiple pages in one draft",
+              "No",
+              "Yes",
+              "Yes"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "checkout-trust",
+      "title": "Payment handling",
+      "body": "Hosted card checkout."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What will I pay at checkout?",
+      "answer": "Prices are in US dollars. Checkout shows any applicable tax and your total before you pay."
+    },
+    {
+      "question": "Do yearly plans get their pages all at once?",
+      "answer": "No. The page allowance resets monthly even when you pay for the year."
+    },
+    {
+      "question": "When does cancellation take effect?",
+      "answer": "Cancel anytime to stop renewal. Access continues through the paid period, and your existing forms stay in your Google account."
+    },
+    {
+      "question": "Does cancelling give me a refund?",
+      "answer": "No automatic refund is issued when you cancel. See the [subscription terms](/terms/) and use the [contact form](/contact/) to request a refund. Your statutory rights still apply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Convert Images to Google Forms",
+        "url": "https://site.example/pricing/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": 0,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Classroom",
+            "price": 9,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Classroom",
+            "price": 90,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Question Bank",
+            "price": 12.99,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Question Bank",
+            "price": 129.9,
+            "priceCurrency": "USD"
+          }
+        ]
+      }
+    ]
+  }
+}

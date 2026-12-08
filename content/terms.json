@@ -1,0 +1,50 @@
+{
+  "title": "Terms | Convert Images to Google Forms",
+  "description": "Rules for using the worksheet converter, reviewing forms, and managing a paid subscription.",
+  "h1": "Terms of Use",
+  "heroText": "These terms cover your use of Convert Images to Google Forms and any paid subscription you choose.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the converter",
+      "body": "Use only worksheets you have permission to process, and follow applicable law, Google’s terms and your organization’s rules. Review question wording and choices before you share a form; the tool does not publish it for you."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscription and renewal",
+      "body": "Your plan renews at the stated price and billing interval unless you cancel. [Plan pricing](/pricing/) shows the charges in US dollars, and hosted checkout shows any applicable taxes before payment."
+    },
+    {
+      "id": "refunds",
+      "title": "Cancellation and refunds",
+      "body": "Cancel through your billing settings to stop renewal; paid access ends at the close of your current paid period. Cancellation does not automatically refund a charge.",
+      "items": [
+        {
+          "title": "Request a refund",
+          "body": "Use the [contact form](/contact/) with the charge date and reason. Eligibility depends on applicable law and any refund terms shown before purchase; nothing here limits your legal refund rights."
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": "Service limits",
+      "body": "We do not guarantee recognition accuracy or uninterrupted access, and may suspend access for misuse. Liability is limited only to the extent the law allows; these terms do not take away rights that cannot legally be waived."
+    },
+    {
+      "id": "affiliation",
+      "title": "Google trademarks",
+      "body": "Independent tool. Not affiliated with or endorsed by Google. Google and Google Forms are trademarks of Google LLC."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "url": "https://site.example/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Convert Images to Google Forms"
+    }
+  }
+}

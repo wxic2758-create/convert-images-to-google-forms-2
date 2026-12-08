@@ -1,0 +1,59 @@
+{
+  "title": "Privacy | Convert Images to Google Forms",
+  "description": "What stays on your device, what goes to Google, and how account, billing and support information is handled.",
+  "h1": "Privacy at Convert Images to Google Forms",
+  "heroText": "This policy explains how the worksheet converter, subscriptions and support handle your information.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "worksheet",
+      "title": "Photos and drafts",
+      "body": "Worksheet photos and unsubmitted drafts stay in your browser. Once you confirm the draft and grant access, the confirmed question content goes to Google to create and verify the form in your account."
+    },
+    {
+      "id": "permissions",
+      "title": "Google access",
+      "body": "The site requests access limited to files used by the app and does not receive your Google password. Short-lived access tokens are not stored permanently; you can revoke access in your Google account settings."
+    },
+    {
+      "id": "billing",
+      "title": "Accounts and payments",
+      "body": "Paid accounts use a necessary sign-in session, which ends when you sign out. We use account details and payment references to verify your subscription; the hosted payment provider handles card numbers and security codes."
+    },
+    {
+      "id": "measurement",
+      "title": "Anonymous counts",
+      "body": "We count usage in aggregate without identifiers or analytics storage. Those counts contain no photos, question text or form links, and we do not use advertising trackers."
+    },
+    {
+      "id": "retention",
+      "title": "Retention and requests",
+      "body": "Use the [contact form](/contact/) to request access or deletion. Google’s own policies apply to forms in your account; our [terms](/terms/) cover subscriptions.",
+      "items": [
+        {
+          "title": "Support",
+          "body": "We use your reply address and message to handle your request and keep them as needed to resolve it or meet legal obligations."
+        },
+        {
+          "title": "Billing records",
+          "body": "We remove account links no longer needed after your subscription ends and retain transaction records where the law requires it."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your files",
+      "body": "Worksheet recognition runs on your device. Your photos and their text coordinates are not uploaded. Only the questions you confirm are sent for form creation; close the tab to discard the local draft."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy at Convert Images to Google Forms",
+    "url": "https://site.example/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Convert Images to Google Forms"
+    }
+  }
+}

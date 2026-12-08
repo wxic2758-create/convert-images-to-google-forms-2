@@ -1,0 +1,29 @@
+{
+  "title": "Contact Convert Images to Google Forms",
+  "description": "Send a message about worksheet conversion, plans, billing, or a privacy request.",
+  "h1": "Contact Convert Images to Google Forms",
+  "heroText": "Use the form on this page to ask about a worksheet conversion, suggest an improvement, or get help with billing or privacy.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "details",
+      "title": "What to include",
+      "body": "For a wrong result, describe the worksheet layout, what appeared, and what you expected. For billing, include your [plan](/pricing/) and charge date; for a privacy request, tell us what you want checked or deleted and see our [privacy policy](/privacy/)."
+    },
+    {
+      "id": "boundaries",
+      "title": "What to leave out",
+      "body": "Do not send student information, passwords or card details. If your school blocks Google access, ask your school administrator about account permissions; we cannot change them."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Convert Images to Google Forms",
+    "url": "https://site.example/contact/",
+    "author": {
+      "@type": "Organization",
+      "name": "Convert Images to Google Forms"
+    }
+  }
+}
