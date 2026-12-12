@@ -1,14 +1,14 @@
 {
-  "title": "About Convert Images to Google Forms",
+  "title": "About FormSprout",
   "description": "Who runs the worksheet converter, who it helps, and what it does with a paper exercise.",
-  "h1": "About Convert Images to Google Forms",
+  "h1": "About FormSprout",
   "heroText": "For teachers who want to reuse a paper exercise online without typing its questions again.",
   "ctas": [],
   "sections": [
     {
       "id": "method",
       "title": "From paper to questions",
-      "body": "The [worksheet converter](/) reads an English printed worksheet photo in your browser and turns it into an editable draft. Once you confirm it and connect Google, you get an unpublished form in your own account."
+      "body": "The [worksheet converter](/) reads a printed page in your browser. Review the questions and export a script to run in your own Google Apps Script project. The result is an unpublished form you control."
     },
     {
       "id": "scope",
@@ -18,17 +18,17 @@
     {
       "id": "operator",
       "title": "Who runs this site",
-      "body": "Convert Images to Google Forms is an independent site run by its owner. Independent tool. Not affiliated with or endorsed by Google."
+      "body": "FormSprout is an independent site run by its owner. Independent tool. Not affiliated with or endorsed by Google."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "About Convert Images to Google Forms",
+    "headline": "About FormSprout",
     "url": "https://site.example/about/",
     "author": {
       "@type": "Organization",
-      "name": "Convert Images to Google Forms"
+      "name": "FormSprout"
     }
   }
 }

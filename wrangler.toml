@@ -3,6 +3,14 @@ main = "worker.mjs"
 compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+routes = [
+  { pattern = "getformsprout.com", custom_domain = true },
+  { pattern = "www.getformsprout.com", custom_domain = true }
+]
+
+# Keep Wrangler from simulating the public hostname on local HTTP requests.
+[dev]
+host = "localhost"
 
 [assets]
 directory = "dist"
@@ -19,7 +27,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-0bb25948-a2b-convert-images.wxic2758.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://getformsprout.com"
 NEXT_PUBLIC_BUILD_ENV = "production"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -52,6 +60,10 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "shipsite-site-prj-0bb25948-a2b-convert-images"
 workers_dev = true
+routes = [
+  { pattern = "getformsprout.com", custom_domain = true },
+  { pattern = "www.getformsprout.com", custom_domain = true }
+]
 
 [env.production.assets]
 directory = "dist"
@@ -66,7 +78,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-0bb25948-a2b-convert-images.wxic2758.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://getformsprout.com"
 NEXT_PUBLIC_BUILD_ENV = "production"
 SHIPSITE_ENVIRONMENT = "production"
 

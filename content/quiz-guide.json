@@ -1,0 +1,52 @@
+{
+  "title": "Turn a Paper Worksheet into a Google Forms Quiz | FormSprout",
+  "description": "Follow a three-question science example from printed page to self-grading Google Forms quiz. Check the answer key, preview a response and run the creation script.",
+  "h1": "Turn a paper worksheet into a Google Forms quiz",
+  "heroText": "Start with a numbered worksheet. Scan one page, mark the correct multiple-choice answers and test the scoring before you run the script in Google. Try it here with a three-question science quiz.",
+  "ctas": [{"label":"Open the science quiz","href":"/#science-quiz","primary":true}],
+  "sections": [
+    {
+      "id": "example",
+      "title": "What happens to each printed question?",
+      "body": "The converter reads the text and groups lettered options under their question. You choose the answers. Here’s how to set up the sample.",
+      "items": [
+        {"title":"Which planet is red?", "body":"Keep Earth, Mars and Venus as separate options. Select the circle beside Mars to make it the correct answer for one point."},
+        {"title":"What is a star?", "body":"Leave this as short answer. Review responses yourself, or add accepted answers later in Google Forms."},
+        {"title":"What keeps the Moon in orbit around Earth?", "body":"Choose Gravity from Gravity, Wind and Light. This adds another point to the quiz."}
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Test the answer key before class",
+      "body": "Open **Preview**, choose Mars and Gravity, then select **Check preview**. You should see 2 / 2. Try Venus instead of Mars and check again. A 1 / 2 result confirms that changing the option affects the score. Closing the preview clears those responses."
+    },
+    {
+      "id": "run",
+      "title": "Create the quiz in your Google account",
+      "body": "Use **Export** and **Copy script**. Open [Google Apps Script](https://script.google.com/) with the account that should own the quiz. Create a project, replace the starter code, save and run **createWorksheetForm**. Review the permissions. The script uses [Google’s FormApp service](https://developers.google.com/apps-script/reference/forms/form-app) to create an unpublished form. Open the edit link in the execution log. Each run creates a separate form."
+    },
+    {
+      "id": "hand-off",
+      "title": "Choose who gets which copy",
+      "body": "For students, check the Google Forms settings and publish the form when you are ready. For another teacher, use **Share a template** in FormSprout. Anyone with the template link can read the questions and choices, so remove personal details first. The link omits the original photo and answer key. Keep the CSV and script for yourself because they include marked answers."
+    },
+    {
+      "id": "fixes",
+      "title": "When the worksheet needs a little work",
+      "body": "For a real worksheet, [open the converter](/) and choose an image or a PDF page. Printed questions with one column work best.",
+      "items": [
+        {"title":"Two prompts became one","body":"Open Edit source text and put each numbered question on its own line. Rebuild the draft before you start grading, since rebuilding replaces your edits."},
+        {"title":"An option is missing","body":"Compare the draft with the original. Add the missing option, fix duplicate values and check the correct answer again."},
+        {"title":"Your school blocks Apps Script","body":"Copy the plain text and build the form manually. To reuse questions from another form, follow [Google’s import instructions](https://support.google.com/docs/answer/2839737?hl=en)."}
+      ]
+    }
+  ],
+  "schema":{
+    "@context":"https://schema.org",
+    "@type":"Article",
+    "url":"https://site.example/worksheet-to-google-forms-quiz/",
+    "image":"https://site.example/art/share.png",
+    "dateModified":"2026-12-11",
+    "inLanguage":"en"
+  }
+}

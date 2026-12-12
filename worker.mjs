@@ -79,6 +79,11 @@ export function referrerPolicyFor(requestUrl) {
 export function httpsRedirectFor(requestUrl) {
   let url;
   try { url = new URL(requestUrl); } catch { return null; }
+  if (url.hostname === "www.getformsprout.com") {
+    url.protocol = "https:";
+    url.host = "getformsprout.com";
+    return url.toString();
+  }
   if (url.protocol !== "http:") return null;
   const host = url.hostname.toLowerCase();
   if (host === "localhost" || host.endsWith(".localhost") || /^[\d.]+$/.test(host) || host.startsWith("[")) return null;

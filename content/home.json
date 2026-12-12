@@ -1,121 +1,43 @@
 {
-  "title": "Convert Images to Google Forms for Free",
-  "description": "Convert Images to Google Forms for free, one printed worksheet photo at a time. Check the draft before creating an unpublished form in your Google account.",
-  "h1": "Convert Images to Google Forms",
-  "heroText": "Turn a photo of an English printed worksheet into editable questions without retyping them. Convert one photo at a time for free, with no add-on or site account needed.",
-  "ctas": [
-    {
-      "label": "Convert my worksheet",
-      "href": "/#tool",
-      "primary": true
-    },
-    {
-      "label": "See multi-page plans",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "title": "Convert Images & PDFs to Google Forms for Free | FormSprout",
+  "description": "Turn a worksheet photo, screenshot or PDF into editable Google Forms questions. Scan locally, set quiz answers and export a free Apps Script. No add-on needed.",
+  "h1": "Turn images into Google Forms",
+  "heroText": "Convert worksheets, quizzes, and PDFs into editable forms without retyping.",
+  "ctas": [],
   "sections": [
     {
-      "id": "image-to-form",
-      "title": "Check the question draft",
-      "body": "A paper quiz becomes a draft with editable questions in the original question order. Compare it with the worksheet before you create a form.",
+      "id": "how",
+      "title": "How it works",
+      "body": "FormSprout reads printed questions in your browser and turns the reviewed draft into a script you can run in Google Apps Script.",
       "steps": [
-        {
-          "title": "Match the prompts",
-          "body": "Start with the first and last numbered questions, then check the numbers in between. If a prompt continues on another line, make sure the whole sentence stayed together."
-        },
-        {
-          "title": "Read the answer options",
-          "body": "For multiple choice, match each option to the right prompt. A question such as ‘What caused the change?’ belongs in short answer if students are meant to write their own response."
-        },
-        {
-          "title": "Open your form",
-          "body": "The new form is unpublished. Use [Google’s form editing guide](https://support.google.com/docs/answer/2839737?hl=en) if you want to make further changes in the editor."
-        }
+        { "title": "Add a worksheet", "body": "Choose a photo, paste a screenshot or drop in a PDF. Select the language on the page for more accurate text recognition." },
+        { "title": "Check your questions", "body": "Compare the draft with the original, edit questions and mark correct answers. Save a copy in your browser for the next class." },
+        { "title": "Make a Google Form", "body": "Copy the generated script into Google Apps Script, save it and run it. Open the edit link in the execution log to review your unpublished form." }
       ]
-    },
-    {
-      "id": "local-review-and-permissions",
-      "title": "When Google gets involved",
-      "body": "Your browser reads the photo on your device. The photo is not uploaded; only confirmed question content is sent to Google to make the form.",
-      "items": [
-        {
-          "title": "Choose the destination account",
-          "body": "When the Google permission window opens, check the account shown there. If you use separate personal and teaching accounts, choose the one where you want to edit the worksheet later."
-        },
-        {
-          "title": "If your school restricts access",
-          "body": "A school account may block the connection. If you decline or cannot grant access, you can still copy the reviewed draft. Read the [privacy details](/privacy/) for what happens to your content."
-        }
-      ]
-    },
-    {
-      "id": "photo-quality-and-limits",
-      "title": "Choose a readable photo",
-      "body": "Use a photo where you can read every line without guessing. Check small print near the edges first, since a clipped answer can look like a complete one in the draft.",
-      "items": [
-        {
-          "title": "Keep the page flat",
-          "body": "Photograph the sheet straight on in even light. Look for shadows across the answer columns and make sure the bottom row fits in the frame before using the photo."
-        },
-        {
-          "title": "Check complex layouts",
-          "body": "Two columns can be read in the wrong sequence, and tightly spaced choices can run together. Handwriting, diagrams and complex tables are outside the intended input; use a clear printed page instead."
-        }
-      ]
-    },
-    {
-      "id": "back-to-tool",
-      "title": "Ready to convert?",
-      "body": "[Convert my worksheet](/#tool)"
     }
   ],
   "faq": [
-    {
-      "question": "Can I add questions to an existing form?",
-      "answer": "No. This tool creates a new form rather than adding questions to one you already use."
-    },
-    {
-      "question": "Does it set the correct answers for me?",
-      "answer": "No. Set up answer keys in Google Forms yourself if the exercise needs grading."
-    }
+    { "question": "Can I convert an image to Google Forms for free?", "answer": "Yes. FormSprout reads one page at a time with no monthly limit. You can scan, edit, save and export text or CSV without signing in. Running the creation script requires a Google account with Apps Script access." },
+    { "question": "Which images and PDFs work best?", "answer": "Use a clear, straight-on photo of numbered questions with lettered options. JPG, PNG, WebP and PDF files up to 20 MB are supported. For a multi-page PDF, choose one page to import. Check columns and equations carefully. Handwriting, diagrams and tables may need manual edits." },
+    { "question": "Can I turn a paper quiz into a self-grading Google Form?", "answer": "Yes. Mark the correct option on a multiple-choice question to turn the form into a quiz. Each marked question earns one point. Adjust scores and add other answer keys in Google Forms. The editor also supports checkboxes, short answers and paragraphs." },
+    { "question": "Where do my worksheet and questions go?", "answer": "Text recognition runs in this browser. Files stay on your device. Saving a draft stores its questions and answer keys in this browser. Pasting a script into Google Apps Script shares its contents with Google." },
+    { "question": "How can I share a quiz with another teacher?", "answer": "Choose Share a template after reviewing your draft. The link contains the title, prompts and options so a colleague can edit a separate copy. It excludes the original file and answer key. Remove private details first. Anyone with the link can read it." },
+    { "question": "Can I add questions to an existing form?", "answer": "The script creates a new unpublished form. To reuse questions in an existing Google Form, use Import questions in the Google Forms editor and select the new form." }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Convert Images to Google Forms",
-        "url": "https://site.example/",
-        "applicationCategory": "EducationalApplication",
-        "offers": {
-          "@type": "Offer",
-          "price": 0,
-          "priceCurrency": "USD"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Can I add questions to an existing form?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. This tool creates a new form rather than adding questions to one you already use."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does it set the correct answers for me?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Set up answer keys in Google Forms yourself if the exercise needs grading."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebApplication",
+    "@id": "https://site.example/#app",
+    "name": "FormSprout",
+    "alternateName": "Image to Google Forms Converter",
+    "description": "Convert a worksheet photo, screenshot or a selected PDF page into editable questions. Export to Google Apps Script, CSV or text.",
+    "url": "https://site.example/",
+    "inLanguage": "en",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "isAccessibleForFree": true,
+    "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
+    "featureList": ["On-device text recognition", "Side-by-side review", "Quiz answer keys", "Local drafts", "Shareable templates", "Google Apps Script and CSV export"],
+    "publisher": {"@id":"https://site.example/#organization"}
   }
 }

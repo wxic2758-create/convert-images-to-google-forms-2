@@ -1,5 +1,5 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
+import { absoluteSiteUrl, hreflangAlternates, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
@@ -262,7 +262,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // Locale pages get the primary nav projected into their language; nothing
   // else about the composition contract changes per locale.
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
-  const preview = isPreviewDeployment();
+
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
@@ -388,7 +388,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
           : null}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
-        <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
+
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
@@ -410,11 +410,12 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {ogImage ? <meta property="og:image" content={absoluteSiteUrl(ogImage)} /> : null}
         {ogCard?.width ? <meta property="og:image:width" content={String(ogCard.width)} /> : null}
         {ogCard?.height ? <meta property="og:image:height" content={String(ogCard.height)} /> : null}
+        {ogImage && <meta property="og:image:alt" content="FormSprout turns a paper science quiz into editable Google Forms questions." />}
         <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         {ogImage ? <meta name="twitter:image" content={absoluteSiteUrl(ogImage)} /> : null}
-        {pageGraph ? <script type="application/ld+json">{JSON.stringify(pageGraph)}</script> : null}
+        {pageGraph ? <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(pageGraph).replace(/</g,"\\u003c")}}/> : null}
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}

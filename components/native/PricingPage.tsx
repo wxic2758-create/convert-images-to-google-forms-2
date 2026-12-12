@@ -3,16 +3,6 @@ import type { NativeRouteProps } from "./registry";
 import { SiteShell } from "./SiteShell";
 import { renderInlineCopy } from "./copy";
 
-function planBadge(title: string, body: string): { label: string; featured: boolean; isFree: boolean } {
-  const isFree = title.trim().toLowerCase() === "free";
-  const isYearly = /\ba year\b|\bannual\b/i.test(body);
-  const isRecommended = /\brecommended\b/i.test(body);
-  if (isFree) return { label: "Available now", featured: false, isFree: true };
-  if (isRecommended) return { label: "Recommended · Coming soon", featured: true, isFree: false };
-  if (isYearly) return { label: "Annual · Coming soon", featured: false, isFree: false };
-  return { label: "Monthly · Coming soon", featured: false, isFree: false };
-}
-
 export function PricingPage({ route, content, config }: NativeRouteProps) {
   const byId = (id: string) => content.sections.find((section) => section.id === id);
   const plansSection = byId("plans");
@@ -46,20 +36,20 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
 
           <div className="plan-grid">
             {(plansSection.items ?? []).map((item, idx) => {
-              const meta = planBadge(item.title, item.body);
+              const isFree = item.title === "Free";
               return (
                 <article
                   key={`${item.title}-${idx}`}
-                  className={`plan-card${meta.featured ? " is-featured" : ""}`}
+                  className={`plan-card${isFree ? " is-featured" : ""}`}
                 >
                   <div>
-                    <span className="plan-pill">{meta.label}</span>
+                    <span className="plan-pill">{isFree ? "Available now" : "Coming soon"}</span>
                     <h3>{item.title}</h3>
                     <p style={{ margin: 0 }}>{renderInlineCopy(item.body)}</p>
                   </div>
 
                   <div>
-                    {meta.isFree ? (
+                    {isFree ? (
                       <a href="/" className="button" style={{ width: "100%" }}>
                         Convert a worksheet free
                       </a>
@@ -176,7 +166,7 @@ export function PricingPage({ route, content, config }: NativeRouteProps) {
         {content.faq?.length ? (
           <div className="faq-list">
             {content.faq.map((entry) => (
-              <details key={entry.question} className="faq-item" open>
+              <details key={entry.question} className="faq-item">
                 <summary>{entry.question}</summary>
                 <p className="faq-answer">{renderInlineCopy(entry.answer)}</p>
               </details>

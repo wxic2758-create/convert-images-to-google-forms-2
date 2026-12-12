@@ -1,7 +1,7 @@
 {
-  "title": "Contact Convert Images to Google Forms",
+  "title": "Contact FormSprout",
   "description": "Send a message about worksheet conversion, plans, billing, or a privacy request.",
-  "h1": "Contact Convert Images to Google Forms",
+  "h1": "Contact FormSprout",
   "heroText": "Use the form on this page to ask about a worksheet conversion, suggest an improvement, or get help with billing or privacy.",
   "ctas": [],
   "sections": [
@@ -19,11 +19,11 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact Convert Images to Google Forms",
+    "headline": "Contact FormSprout",
     "url": "https://site.example/contact/",
     "author": {
       "@type": "Organization",
-      "name": "Convert Images to Google Forms"
+      "name": "FormSprout"
     }
   }
 }

@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
-  distDir: "dist",
+  // Keep development caches out of Cloudflare's production assets directory.
+  distDir: process.env.NODE_ENV === "development" ? ".next" : "dist",
+  devIndicators: false,
   // Route contracts and canonical URLs are normalized to a trailing slash by
   // the engine, so the exported file layout has to match them exactly.
   trailingSlash: true,

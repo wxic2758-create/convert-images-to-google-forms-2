@@ -8,6 +8,7 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
+import { QuizGuide } from "./QuizGuide";
 import { HomePage } from "./HomePage";
 import { PricingPage } from "./PricingPage";
 import { AboutPage } from "./AboutPage";
@@ -16,6 +17,7 @@ import { PrivacyPage, TermsPage } from "./LegalPage";
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/worksheet-to-google-forms-quiz/": QuizGuide,
   "/pricing/": PricingPage,
   "/about/": AboutPage,
   "/contact/": ContactPage,

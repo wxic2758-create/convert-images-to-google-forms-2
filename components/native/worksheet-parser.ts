@@ -1,4 +1,4 @@
-export type QuestionType = "short_answer" | "multiple_choice";
+export type QuestionType = "short_answer" | "paragraph" | "multiple_choice" | "checkboxes";
 
 export type DraftQuestion = {
   id: string;
@@ -6,6 +6,8 @@ export type DraftQuestion = {
   type: QuestionType;
   choices: string[];
   required: boolean;
+  /** Zero-based, teacher-selected answer for a multiple choice quiz item. */
+  correct?: number;
 };
 
 let idCounter = 1;
@@ -15,174 +17,156 @@ export function nextQuestionId(): string {
   return `q_${Date.now().toString(36)}_${idCounter}`;
 }
 
-const QUESTION_START = /^(?:(?:question|q)\s*)?(\d{1,3})\s*[.)\]:-]\s+(.+)$/i;
-const CHOICE_LINE = /^(?:\(([A-Ha-h])\)|([A-Ha-h])\s*[.)\]:-])\s+(.+)$/;
-const BULLET_CHOICE = /^[-•*▪◦]\s+(.+)$/;
+// Match numbering only. Normalizing the entire line would also alter math and units.
+const digits = "[0-9０-９٠-٩۰-۹०-९๐-๙]{1,3}";
+const label =
+  "(?:question|q|pregunta|questão|domanda|frage|vraag|soal|câu|вопрос|питання|soru|سؤال|שאלה|प्रश्न|ข้อ|문제|問|第)";
+const QUESTION_START = new RegExp(
+  `^(?:${label}\\s*)?(?:[(（\\[]${digits}[)）\\]]|${digits}\\s*(?:[.．:：](?!${digits})|[)）\\]、。]|[-–—]\\s+|[題题問번][.．、:：]?)|[①-⑳])\\s*(.+)$`,
+  "i",
+);
 
-function splitInlineChoices(text: string): string[] | null {
-  const parts = text.split(/\s{2,}(?=(?:\([A-Ha-h]\)|[A-Ha-h]\s*[.)\]:-])\s+)/);
-  if (parts.length < 2) return null;
-  const extracted: string[] = [];
-  for (const part of parts) {
-    const m = CHOICE_LINE.exec(part.trim());
-    if (!m) return null;
-    extracted.push(m[3].trim());
-  }
-  return extracted.length >= 2 ? extracted : null;
+const letter =
+  "[a-hＡ-Ｈα-θа-изіїאבגדהוזחأابجدهـوزحकखगघङचछजกขคงจฉชซアイウエオカキク가나다라마바사아甲乙丙丁戊己庚辛]";
+const marker = `(?:[(（]${letter}[)）]|${letter}\\s*(?:[.)）\\]、．:：]|-\\s+))`;
+const choiceToken = new RegExp(`(?:^|\\s|[?？؟])(${marker})\\s*(?=\\S)`, "gi");
+const bullet = /^[-•*▪◦○◯●]\s+(.+)$/;
+const checkbox = /^(?:[□☐☑☒]|\[[ xX✓]?\])\s*(.+)$/;
+
+// A single embedded "A." may be a person's initial. Split inside a prompt
+// only with two or more markers, or with a marker immediately after a question.
+function readChoices(line: string) {
+  const box = checkbox.exec(line);
+  const option = box || bullet.exec(line);
+  if (option) return { prefix: "", choices: [option[1]], boxes: Boolean(box) };
+
+  const tokens = Array.from(line.matchAll(choiceToken));
+  if (!tokens.length) return null;
+  const first = tokens[0];
+  const prefix = line.slice(0, first.index + first[0].indexOf(first[1])).trim();
+  if (prefix && tokens.length === 1 && !/[?？؟]$/.test(prefix)) return null;
+  const choices = tokens.map((token, i) => {
+    const next = tokens[i + 1];
+    return line.slice(token.index + token[0].length, next && next.index + next[0].indexOf(next[1])).trim();
+  });
+  return choices.every(Boolean) ? { prefix, choices, boxes: false } : null;
 }
 
 export function parseWorksheetText(raw: string): DraftQuestion[] {
   const lines = String(raw ?? "")
-    .replace(/\r\n?/g, "\n")
-    .split("\n")
-    .map((line) => line.trim())
+    .split(/\r\n?|\n/)
+    .map((line) => line.replace(/^[\u200e\u200f\u202a-\u202e\s]+/, "").trim())
     .filter(Boolean);
 
-  if (!lines.length) return [];
-
   const questions: DraftQuestion[] = [];
-  let current: DraftQuestion | null = null;
-  const hasNumberedQuestions = lines.some((line) => QUESTION_START.test(line));
-
-  if (!hasNumberedQuestions) {
-    for (const line of lines) {
-      const choiceMatch = CHOICE_LINE.exec(line) || BULLET_CHOICE.exec(line);
-      if (choiceMatch && current) {
-        const value = (choiceMatch[3] ?? choiceMatch[1] ?? "").trim();
-        if (value) {
-          current.choices.push(value);
-          current.type = "multiple_choice";
-        }
-      } else {
-        current = {
-          id: nextQuestionId(),
-          prompt: line,
-          type: "short_answer",
-          choices: [],
-          required: false,
-        };
-        questions.push(current);
-      }
-    }
-    return questions;
-  }
+  let current: DraftQuestion | undefined;
+  const numbered = lines.some((line) => QUESTION_START.test(line));
 
   for (const line of lines) {
-    const qMatch = QUESTION_START.exec(line);
-    if (qMatch) {
-      current = {
-        id: nextQuestionId(),
-        prompt: qMatch[2].trim(),
-        type: "short_answer",
-        choices: [],
-        required: false,
-      };
+    const start = QUESTION_START.exec(line);
+    if (numbered && !start && !current) continue; // Title or instructions.
+
+    const text = start ? start[1] : line;
+    const options = readChoices(text);
+    const isChoice = options && !options.prefix && !start && current;
+    const prompt = isChoice ? "" : options?.prefix || text;
+    if (start || !current || (!numbered && !isChoice)) {
+      current = { id: nextQuestionId(), prompt, type: "short_answer", choices: [], required: false };
       questions.push(current);
-      continue;
+    } else if (prompt) {
+      // Wrapped text belongs to the previous answer if choices have started.
+      const last = current.choices.length - 1;
+      if (last >= 0) current.choices[last] += " " + prompt;
+      else current.prompt += " " + prompt;
     }
-
-    if (current) {
-      const inline = splitInlineChoices(line);
-      if (inline) {
-        current.choices.push(...inline);
-        current.type = "multiple_choice";
-        continue;
-      }
-
-      const cMatch = CHOICE_LINE.exec(line);
-      if (cMatch) {
-        const optionText = cMatch[3].trim();
-        if (optionText) {
-          current.choices.push(optionText);
-          current.type = "multiple_choice";
-        }
-        continue;
-      }
-
-      const bMatch = BULLET_CHOICE.exec(line);
-      if (bMatch) {
-        const optionText = bMatch[1].trim();
-        if (optionText) {
-          current.choices.push(optionText);
-          current.type = "multiple_choice";
-        }
-        continue;
-      }
-
-      // Continuation of prompt text (when no choices started yet) or continuation of last choice
-      if (current.choices.length === 0) {
-        current.prompt = `${current.prompt} ${line}`.trim();
-      } else {
-        current.choices[current.choices.length - 1] =
-          `${current.choices[current.choices.length - 1]} ${line}`.trim();
-      }
+    if (options && (isChoice || options.prefix)) {
+      current.choices.push(...options.choices);
+      current.type = options.boxes || current.type === "checkboxes" ? "checkboxes" : "multiple_choice";
     }
   }
+  return questions;
+}
 
-  return questions.map((q) => ({
-    ...q,
-    type: q.choices.length > 0 ? "multiple_choice" : "short_answer",
-  }));
+// Ignore hidden choices and stale answer keys after a change of question type.
+// Resolve the answer before filtering empty choices to retain its original index.
+function exportItem(q: DraftQuestion) {
+  const hasChoices = q.type === "multiple_choice" || q.type === "checkboxes";
+  const choices = hasChoices ? [...new Set(q.choices.map((c) => c.trim()).filter(Boolean))] : [];
+  const answer =
+    q.type === "multiple_choice" && q.correct !== undefined ? q.choices[q.correct]?.trim() || "" : "";
+  const type = hasChoices && !choices.length ? "short_answer" : q.type;
+  return { prompt: q.prompt.trim(), type, required: q.required, choices, answer };
 }
 
 export function formatPlainTextDraft(title: string, questions: DraftQuestion[]): string {
   const header = title.trim() ? `${title.trim()}\n\n` : "";
-  const body = questions
-    .map((q, index) => {
-      const lines = [`${index + 1}. ${q.prompt.trim()}`];
-      if (q.type === "multiple_choice" && q.choices.length > 0) {
-        q.choices.forEach((choice, cIdx) => {
-          const letter = String.fromCharCode(65 + (cIdx % 26));
-          lines.push(`   ${letter}. ${choice.trim()}`);
-        });
-      }
-      return lines.join("\n");
-    })
-    .join("\n\n");
-  return `${header}${body}`.trim();
+  const body = questions.map(exportItem).map((q, index) => {
+    const lines = [`${index + 1}. ${q.prompt}`];
+    q.choices.forEach((choice, i) => {
+      const marker = q.type === "checkboxes" ? "☐" : String.fromCharCode(65 + (i % 26)) + ".";
+      lines.push(`   ${marker} ${choice}`);
+    });
+    return lines.join("\n");
+  });
+  return (header + body.join("\n\n")).trim();
 }
 
-export function generateGoogleAppsScript(title: string, questions: DraftQuestion[]): string {
-  const safeTitle = title.trim() || "Converted Worksheet";
-  const lines: string[] = [
-    "/**",
-    " * Generated by Convert Images to Google Forms",
-    " * Creates a new unpublished Google Form in your Google account.",
-    " * How to run:",
-    " *   1. Open https://script.google.com/ and click 'New project'.",
-    " *   2. Paste this script into Code.gs and click Save.",
-    " *   3. Click Run -> createWorksheetForm and authorize Google Forms access.",
-    " *   4. Open the edit URL printed in Execution log.",
-    " */",
-    "function createWorksheetForm() {",
-    `  var form = FormApp.create(${JSON.stringify(safeTitle)});`,
-    "  // Keep the new form unpublished until you review it in Google Forms.",
-    "  form.setAcceptingResponses(false);",
-    "",
+function csvCell(text: string): string {
+  // OCR text is untrusted. Quote every cell and guard formula-like prefixes,
+  // including their fullwidth equivalents, even after leading control marks.
+  const guarded = /^[\s\u0000-\u001f\u200b-\u200f\u202a-\u202e]*[=+@＝＋－＠-]/.test(text)
+    ? "'" + text
+    : text;
+  return '"' + guarded.replace(/"/g, '""') + '"';
+}
+
+export function formatCSV(questions: DraftQuestion[]): string {
+  const items = questions.map(exportItem);
+  const count = items.reduce((max, q) => Math.max(max, q.choices.length), 0);
+  const columns = Array.from({ length: count }, (_, i) => `choice_${i + 1}`);
+  const rows = [
+    ["prompt", "type", "required", "correct_answer", ...columns],
+    ...items.map((q) => [
+      q.prompt,
+      q.type,
+      String(q.required),
+      q.answer,
+      ...columns.map((_, i) => q.choices[i] || ""),
+    ]),
   ];
+  return "\ufeff" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
+}
 
-  questions.forEach((q, idx) => {
-    const promptText = q.prompt.trim() || `Question ${idx + 1}`;
-    const validChoices = q.choices.map((c) => c.trim()).filter(Boolean);
-    if (q.type === "multiple_choice" && validChoices.length > 0) {
-      lines.push(`  // Question ${idx + 1}: Multiple choice`);
-      lines.push(`  var item${idx + 1} = form.addMultipleChoiceItem();`);
-      lines.push(`  item${idx + 1}.setTitle(${JSON.stringify(promptText)});`);
-      lines.push(`  item${idx + 1}.setChoiceValues(${JSON.stringify(validChoices)});`);
-      if (q.required) lines.push(`  item${idx + 1}.setRequired(true);`);
-    } else {
-      lines.push(`  // Question ${idx + 1}: Short answer`);
-      lines.push(`  var item${idx + 1} = form.addTextItem();`);
-      lines.push(`  item${idx + 1}.setTitle(${JSON.stringify(promptText)});`);
-      if (q.required) lines.push(`  item${idx + 1}.setRequired(true);`);
+const formMethods: Record<QuestionType, string> = {
+  short_answer: "addTextItem",
+  paragraph: "addParagraphTextItem",
+  multiple_choice: "addMultipleChoiceItem",
+  checkboxes: "addCheckboxItem",
+};
+
+export function generateGoogleAppsScript(title: string, questions: DraftQuestion[]): string {
+  const items = questions.map(exportItem);
+  const lines = [
+    "// FormSprout · https://developers.google.com/apps-script/reference/forms/form-app",
+    "function createWorksheetForm() {",
+    `  const form = FormApp.create(${JSON.stringify(title.trim() || "FormSprout")}, false);`,
+  ];
+  if (items.some((item) => item.answer)) lines.push("  form.setIsQuiz(true);");
+
+  items.forEach((q, index) => {
+    const item = `item${index + 1}`;
+    lines.push("", `  const ${item} = form.${formMethods[q.type]}();`);
+    lines.push(`  ${item}.setTitle(${JSON.stringify(q.prompt || String(index + 1))});`);
+    if (q.answer) {
+      const choices = q.choices.map(
+        (c) => `    ${item}.createChoice(${JSON.stringify(c)}, ${c === q.answer})`,
+      );
+      lines.push(`  ${item}.setChoices([\n${choices.join(",\n")}\n  ]);`, `  ${item}.setPoints(1);`);
+    } else if (q.choices.length) {
+      lines.push(`  ${item}.setChoiceValues(${JSON.stringify(q.choices)});`);
     }
-    lines.push("");
+    if (q.required) lines.push(`  ${item}.setRequired(true);`);
   });
-
-  lines.push("  Logger.log('Form created (unpublished): ' + form.getEditUrl());");
-  lines.push("  return form.getEditUrl();");
-  lines.push("}");
-  lines.push("");
-
+  lines.push("", "  Logger.log(form.getEditUrl());", "  return form.getEditUrl();", "}", "");
   return lines.join("\n");
 }

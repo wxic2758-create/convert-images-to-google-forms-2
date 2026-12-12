@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-12 · Preserve all seven existing pages at https://getformsprout.com/ during automated operations. Read the latest main branch before starting work. The pricing page already exists. Do not reapply older page tasks, change shared UI or page behavior, or deploy over the approved site without explicit owner approval.
 
 ## Product decisions
 - 2026-12-07 · Maker chose build_backend: Replace the static-only worker.mjs with the site's Worker. Preserve static asset serving and implement the approved API behavior for the free-first release, inc — why: The sandbox gate identifies a specific implementation defect: worker.mjs still serves only static pages while the configuration requires a Worker backend. The contract defines usable disconnected behavior, and D1 handlers and migrations can [seen 2×] (from run_ab824982-2d2)

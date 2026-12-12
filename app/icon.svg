@@ -1,1 +1,9 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path fill='#065467' d='M64 96h240v64H128v192h176v64H64zM320 176h128v160H320v-64h64v-32h-64z'/></svg>
+<svg viewBox="0 0 52 54" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#231e3b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+<path fill="#8de29c" d="M26 18Q14 19 11 6q13-2 15 12Zm.3-3Q26 2 41 2q-2 14-14.7 13Z"/>
+<g transform="rotate(-7 25 33)">
+<path fill="#8863ff" d="M13 14h20l11 11v19q0 6-6 6H13q-6 0-6-6V20q0-6 6-6Z"/>
+<path d="M33 14v8q0 3 3 3h8" fill="#dcd0ff"/>
+<path stroke-width="3.7" d="M18 30v3m13-3v3"/>
+<path d="M21 37q4 5 8 0"/>
+<path stroke="#ffb8be" stroke-width="3" d="M14 36h2m17 0h2"/>
+</g></svg>

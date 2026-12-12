@@ -1,40 +1,26 @@
 {
-  "title": "Image to Google Forms pricing | Convert Images to Google Forms",
-  "description": "Image to Google Forms pricing for single worksheets, weekly lesson prep, and longer practice packets.",
-  "h1": "Image to Google Forms Pricing",
-  "heroText": "Start with a single worksheet, or choose a plan for weekly lesson prep or longer practice packets.",
-  "ctas": [
-    {
-      "label": "Convert a worksheet free",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "title": "Image to Google Forms pricing | FormSprout",
+  "description": "Convert individual pages for free with no monthly limit. Compare current features and planned multi-page subscriptions for FormSprout.",
+  "h1": "Free for one page at a time",
+  "heroText": "Make as many single-page drafts as you like. Multi-page subscriptions are in development.",
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
+      "title": "Compare plans",
       "body": "",
       "items": [
         {
           "title": "Free",
-          "body": "$0. Finish a worksheet without paying."
+          "body": "$0. Convert one photo or a selected PDF page, save drafts in your browser and export a script, text or CSV."
         },
         {
           "title": "Classroom",
-          "body": "Recommended for weekly prep. Review a whole worksheet together. $9 a month, charged today and at each monthly renewal."
-        },
-        {
-          "title": "Classroom",
-          "body": "Review a whole worksheet together. $90 a year, charged today and at each annual renewal. Equivalent to $7.50 a month; save 16⅔% versus monthly billing."
+          "body": "Combine up to 10 pages per draft for weekly lesson prep. Planned at $9 a month or $90 a year."
         },
         {
           "title": "Question Bank",
-          "body": "Keep a long practice packet together. $12.99 a month, charged today and at each monthly renewal."
-        },
-        {
-          "title": "Question Bank",
-          "body": "Keep a long practice packet together. $129.90 a year, charged today and at each annual renewal. Equivalent to about $10.83 a month; save 16⅔% versus monthly billing."
+          "body": "Work with longer practice packets of up to 30 pages at once. Planned at $12.99 a month or $129.90 a year."
         }
       ]
     },
@@ -79,8 +65,8 @@
     },
     {
       "id": "checkout-trust",
-      "title": "Payment handling",
-      "body": "Hosted card checkout."
+      "title": "What can I use today?",
+      "body": "Every tool on the converter page is included in Free. You can preview quizzes and share templates without entering payment details."
     }
   ],
   "faq": [
@@ -106,37 +92,13 @@
     "@graph": [
       {
         "@type": "Product",
-        "name": "Convert Images to Google Forms",
+        "name": "FormSprout",
         "url": "https://site.example/pricing/",
         "offers": [
           {
             "@type": "Offer",
             "name": "Free",
             "price": 0,
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Classroom",
-            "price": 9,
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Classroom",
-            "price": 90,
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Question Bank",
-            "price": 12.99,
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Question Bank",
-            "price": 129.9,
             "priceCurrency": "USD"
           }
         ]

@@ -1,8 +1,8 @@
 {
-  "title": "Terms | Convert Images to Google Forms",
+  "title": "Terms | FormSprout",
   "description": "Rules for using the worksheet converter, reviewing forms, and managing a paid subscription.",
   "h1": "Terms of Use",
-  "heroText": "These terms cover your use of Convert Images to Google Forms and any paid subscription you choose.",
+  "heroText": "These terms cover your use of FormSprout and any paid subscription you choose.",
   "ctas": [],
   "sections": [
     {
@@ -44,7 +44,7 @@
     "url": "https://site.example/terms/",
     "author": {
       "@type": "Organization",
-      "name": "Convert Images to Google Forms"
+      "name": "FormSprout"
     }
   }
 }

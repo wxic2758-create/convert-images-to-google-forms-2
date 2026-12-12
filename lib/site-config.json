@@ -1,16 +1,16 @@
 {
-  "title": "Convert Images to Google Forms",
-  "description": "Turn a worksheet photo into editable Google Forms questions. Review the draft on your device, then connect Google to create your form.",
-  "brandName": "Convert Images to Google Forms",
-  "domain": "shipsite-site-prj-0bb25948-a2b-convert-images.wxic2758.workers.dev",
+  "title": "FormSprout",
+  "description": "Convert a worksheet photo or a selected PDF page into editable questions in your browser. Export a Google Apps Script, plain text or CSV for free.",
+  "brandName": "FormSprout",
+  "domain": "getformsprout.com",
   "language": "en",
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Convert Images to Google Forms for Free",
-      "description": "Convert Images to Google Forms for free, one printed worksheet photo at a time. Check the draft before creating an unpublished form in your Google account.",
+      "title": "Convert Images & PDFs to Google Forms for Free | FormSprout",
+      "description": "Turn a worksheet photo, screenshot or PDF into editable Google Forms questions. Scan locally, set quiz answers and export a free Apps Script. No add-on needed.",
       "index": true,
       "canonical": "/",
       "navLabel": "Home",
@@ -42,13 +42,13 @@
       "copyContractRef": "copy:ef967a1c323f301ac46308a495d3b2ffee54daf18c08d88e8571f9bc0809c251",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Image to Google Forms pricing | Convert Images to Google Forms",
-      "description": "Image to Google Forms pricing for single worksheets, weekly lesson prep, and longer practice packets.",
+      "title": "Image to Google Forms pricing | FormSprout",
+      "description": "Convert individual pages for free with no monthly limit. Compare current features and planned multi-page subscriptions for FormSprout.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -71,12 +71,12 @@
       "copyContractRef": "copy:4f4968381099892d26cbd412e72636c02270f1f2f0a0f4bf02dfe9d743b66580",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/about/",
       "contentKey": "about",
-      "title": "About Convert Images to Google Forms",
+      "title": "About FormSprout",
       "description": "Who runs the worksheet converter, who it helps, and what it does with a paper exercise.",
       "index": false,
       "canonical": "/about/",
@@ -99,12 +99,12 @@
       "copyContractRef": "copy:5ae76f5eac6f16d5870e5107271818ea7471218116be1cf260f2428778b8d8f4",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Contact Convert Images to Google Forms",
+      "title": "Contact FormSprout",
       "description": "Send a message about worksheet conversion, plans, billing, or a privacy request.",
       "index": false,
       "canonical": "/contact/",
@@ -127,12 +127,12 @@
       "copyContractRef": "copy:88bf35545d637c17725742461bdbfe7ffe7aa6954bc978461460a90a49cac05a",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy | Convert Images to Google Forms",
+      "title": "Privacy | FormSprout",
       "description": "What stays on your device, what goes to Google, and how account, billing and support information is handled.",
       "index": false,
       "canonical": "/privacy/",
@@ -155,12 +155,12 @@
       "copyContractRef": "copy:920c9334b1ed92b576d35b3c39eea2d28f6b0952c0fda5e61f332b58d8b43ee6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms | Convert Images to Google Forms",
+      "title": "Terms | FormSprout",
       "description": "Rules for using the worksheet converter, reviewing forms, and managing a paid subscription.",
       "index": false,
       "canonical": "/terms/",
@@ -183,7 +183,19 @@
       "copyContractRef": "copy:868c225f46e907e4cf22d478d48b1a5a7cb099ad9a851cf31f8af6823a677370",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/worksheet-to-google-forms-quiz/",
+      "contentKey": "quiz-guide",
+      "title": "Turn a Paper Worksheet into a Google Forms Quiz | FormSprout",
+      "description": "Follow a three-question science example from printed page to self-grading Google Forms quiz. Check the answer key, preview a response and run the creation script.",
+      "index": true,
+      "canonical": "/worksheet-to-google-forms-quiz/",
+      "navLabel": "Quiz guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -199,11 +211,11 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#a4dde5",
+    "background": "#fffcf6",
     "surface": "#ffffff",
-    "text": "#102a30",
-    "accent": "#065467",
-    "font": "system-ui, sans-serif"
+    "text": "#25223a",
+    "accent": "#7045ea",
+    "font": "'DM Sans Variable', Arial, sans-serif"
   },
   "visual": {
     "sectionSequence": [],
@@ -216,18 +228,13 @@
     "contentMeasure": 80,
     "maxWidth": 1184,
     "colors": {
-      "background": "#a4dde5",
+      "background": "#fffcf6",
       "surface": "#ffffff",
-      "text": "#102a30",
-      "accent": "#065467",
-      "secondary": "#d9eef1",
-      "gradient": {
-        "angle": 180,
-        "from": "#91cdd6",
-        "to": "#75b4bf"
-      },
-      "font": "'Source Sans 3', Arial, sans-serif",
-      "headingFont": "'Chivo', Arial, sans-serif"
+      "text": "#27243d",
+      "accent": "#7044ed",
+      "secondary": "#f1ecff",
+      "font": "'DM Sans Variable', Arial, sans-serif",
+      "headingFont": "'Nunito Sans Variable', Arial, sans-serif"
     },
     "variantDefaults": {},
     "aestheticDirection": "",
@@ -242,7 +249,7 @@
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Your worksheet keeps its question order",
+      "headline": "Turn images into Google Forms",
       "lede": "Review the questions from your printed worksheet before making an unpublished form in your Google account."
     },
     "signatureObject": "",
@@ -552,7 +559,7 @@
         {
           "id": "photo",
           "kind": "file",
-          "label": "Choose a photo",
+          "label": "Choose file",
           "required": true,
           "typical": {
             "kind": "photo",
@@ -568,7 +575,7 @@
       ],
       "output": {
         "label": "Reviewed worksheet",
-        "description": "Ordered editable prompts with their answer types and choices, followed only after authorization and matching readback by the edit link to the new unpublished form."
+        "description": "Editable prompts and answer keys, with a creation script, CSV or plain text export. Run the script in Google Apps Script to get an edit link."
       },
       "acceptance": [
         {
@@ -578,7 +585,7 @@
           "actions": [
             {
               "do": "click",
-              "target": "More options"
+              "target": "Paste text"
             },
             {
               "do": "type",
@@ -587,7 +594,7 @@
             },
             {
               "do": "click",
-              "target": "Replace draft with worksheet text"
+              "target": "Build draft"
             },
             {
               "do": "assert-count",
@@ -597,7 +604,15 @@
             },
             {
               "do": "click",
-              "target": "Confirm draft and download creation script"
+              "target": "Export"
+            },
+            {
+              "do": "click",
+              "target": "Script (.gs)"
+            },
+            {
+              "do": "click",
+              "target": "Inspect script"
             },
             {
               "do": "assert-text",
@@ -616,7 +631,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The photo stays on this device. Only confirmed questions are sent to Google after authorization."
+      "privacyNote": "Files stay on this device. Pasting a script into Google Apps Script shares the form content with Google."
     }
   ],
   "runtimeRequirements": {
@@ -737,11 +752,8 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700&display=swap"
-  ],
-  "ogImage": "/images/home-hero.png",
+  "fontLinks": [],
+  "ogImage": "/art/share.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {

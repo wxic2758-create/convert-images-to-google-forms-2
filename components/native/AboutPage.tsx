@@ -51,7 +51,7 @@ export function AboutPage({ route, content, config }: NativeRouteProps) {
       <section className="cta-band" aria-label="Next steps">
         <div>
           <h2>Try the worksheet converter</h2>
-          <p>Convert a printed English worksheet photo into editable questions in your browser.</p>
+          <p>Turn a photo or a PDF page into editable questions in your browser.</p>
         </div>
         <div className="cta-row" style={{ marginTop: 0 }}>
           <a href="/" className="button">

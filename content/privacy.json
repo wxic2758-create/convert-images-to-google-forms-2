@@ -1,19 +1,19 @@
 {
-  "title": "Privacy | Convert Images to Google Forms",
+  "title": "Privacy | FormSprout",
   "description": "What stays on your device, what goes to Google, and how account, billing and support information is handled.",
-  "h1": "Privacy at Convert Images to Google Forms",
+  "h1": "Privacy at FormSprout",
   "heroText": "This policy explains how the worksheet converter, subscriptions and support handle your information.",
   "ctas": [],
   "sections": [
     {
       "id": "worksheet",
       "title": "Photos and drafts",
-      "body": "Worksheet photos and unsubmitted drafts stay in your browser. Once you confirm the draft and grant access, the confirmed question content goes to Google to create and verify the form in your account."
+      "body": "Files are read locally. Save draft stores the title, questions, options and any answer keys in this browser until you delete the draft or clear site data. Anyone using this browser profile may see them. The source file is never saved by FormSprout."
     },
     {
       "id": "permissions",
       "title": "Google access",
-      "body": "The site requests access limited to files used by the app and does not receive your Google password. Short-lived access tokens are not stored permanently; you can revoke access in your Google account settings."
+      "body": "We do not collect Google credentials or tokens. When you paste your script into Google Apps Script, Google receives the script and its contents. Running it requires authorization and creates a new unpublished form in your account."
     },
     {
       "id": "billing",
@@ -42,18 +42,18 @@
     },
     {
       "id": "your-files",
-      "title": "Your files",
-      "body": "Worksheet recognition runs on your device. Your photos and their text coordinates are not uploaded. Only the questions you confirm are sent for form creation; close the tab to discard the local draft."
+      "title": "Sharing templates",
+      "body": "Template links contain the title, questions and choices in the link itself. They exclude the source file and answer key. Anyone with a copy can read the template, including via browser history. Remove personal information before sharing. Deleting a draft cannot revoke a link."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Privacy at Convert Images to Google Forms",
+    "headline": "Privacy at FormSprout",
     "url": "https://site.example/privacy/",
     "author": {
       "@type": "Organization",
-      "name": "Convert Images to Google Forms"
+      "name": "FormSprout"
     }
   }
 }

@@ -1,11 +1,11 @@
 {
-  "name": "Convert Images to Google Forms",
-  "short_name": "Convert Images to Google",
-  "description": "Turn a worksheet photo into editable Google Forms questions. Review the draft on your device, then connect Google to create your form.",
+  "name": "FormSprout",
+  "short_name": "FormSprout",
+  "description": "Convert a worksheet photo or a selected PDF page into editable questions in your browser. Export a Google Apps Script, plain text or CSV for free.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#a4dde5",
-  "theme_color": "#a4dde5",
+  "background_color": "#fffcf6",
+  "theme_color": "#fffcf6",
   "icons": [
     {
       "src": "/favicon.svg",

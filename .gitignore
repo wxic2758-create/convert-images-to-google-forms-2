@@ -10,3 +10,6 @@ out/
 .env
 .env.*
 !.env.example
+# Local PDF and OCR resources copied from dependencies by predev/prebuild
+/public/pdfjs/
+/public/ocr/
